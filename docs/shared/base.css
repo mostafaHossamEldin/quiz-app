@@ -66,4 +66,4 @@ input:focus, select:focus, textarea:focus { outline: 2px solid var(--accent); bo
   background-size: cover;
   background-position: center;
 }
-.with-background > .shade { min-height: 100vh; background: var(--overlay); }
+.with-background > .shade { min-height: 100vh; background: color-mix(in srgb, var(--bg) 15%, transparent); }
