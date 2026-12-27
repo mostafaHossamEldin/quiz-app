@@ -249,6 +249,8 @@ test('going back from an open question clears that question only', async () => {
   const saved = await savedResult(done.data.sessionName);
   assert.deepEqual(picks(saved.players), { Ann: ['a', 'true'], Ben: ['b', 'true'] });
   await closeIt(code);
+});
+
 test('brandings: white without a logo is the default, others can be saved and chosen', async () => {
   const first = await call('/api/branding', { auth: false });
   assert.equal(first.data.name, 'White');
