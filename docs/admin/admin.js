@@ -8,7 +8,6 @@
     { id: 'feedback', label: 'Feedback', href: '/quiz-app/admin/feedback.html' },
     { id: 'errors', label: 'Error log', href: '/quiz-app/admin/errors.html' },
   ];
-  if (window.QUIZ_CLOUD) NAV.splice(2, 0, { id: 'brands', label: 'Brandings', href: '/quiz-app/admin/brands.html' });
 
   const LANGUAGE_NAMES = { en: 'English', de: 'Deutsch', ar: 'العربية' };
 
@@ -114,7 +113,6 @@
               location.reload();
             } }, b.name))
           ),
-          el('li', { role: 'none' }, el('a', { role: 'menuitem', href: '/quiz-app/admin/brands.html', class: 'manage' }, 'Manage brandings…'))
         );
         menu.hidden = false;
         button.setAttribute('aria-expanded', 'true');

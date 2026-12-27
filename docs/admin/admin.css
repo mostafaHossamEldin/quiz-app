@@ -89,4 +89,3 @@ li.fb { padding: 12px 4px; }
 .brand-menu button, .brand-menu a { display: block; width: 100%; text-align: start; padding: 8px 10px; border: 0; background: none; color: var(--text); font: inherit; border-radius: calc(var(--radius) * 0.5); cursor: pointer; text-decoration: none; box-sizing: border-box; }
 .brand-menu button:hover, .brand-menu a:hover { background: var(--border); }
 .brand-menu button.active { color: var(--accent-text); background: var(--accent); }
-.brand-menu .manage { color: var(--muted); border-top: 1px solid var(--border); border-radius: 0; margin-top: 4px; }

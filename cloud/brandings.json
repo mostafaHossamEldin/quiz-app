@@ -1,0 +1,32 @@
+{
+  "White": {
+    "appName": "Quiz",
+    "tagline": "",
+    "logo": null,
+    "favicon": null,
+    "defaultBackground": null,
+    "theme": "light",
+    "radius": "12px",
+    "colors": {
+      "light": {
+        "bg": "#ffffff",
+        "card": "#ffffff",
+        "text": "#111827",
+        "muted": "#6b7280",
+        "border": "#e5e7eb",
+        "accent": "#2563eb",
+        "accentText": "#ffffff",
+        "gold": "#b45309",
+        "error": "#b3261e",
+        "success": "#2e7d32",
+        "overlay": "rgba(17, 24, 39, 0.3)"
+      }
+    },
+    "answerColors": [
+      "#2563eb",
+      "#d97706",
+      "#0d9488",
+      "#be185d"
+    ]
+  }
+}

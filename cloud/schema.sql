@@ -88,16 +88,10 @@ grant usage on schema public to service_role;
 grant all on all tables in schema public to service_role;
 alter default privileges in schema public grant all on tables to service_role;
 
--- Saved brandings (look of the site) and which one is active.
-create table if not exists brands (
-  name text primary key,
-  data jsonb not null,
-  updated_at timestamptz not null default now()
-);
+-- Which branding is active (the brandings themselves are configured by hand in cloud/brandings.json).
 create table if not exists app_settings (
   key text primary key,
   value jsonb
 );
-alter table brands enable row level security;
 alter table app_settings enable row level security;
-grant all on brands, app_settings to service_role;
+grant all on app_settings to service_role;

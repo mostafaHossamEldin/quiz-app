@@ -15,6 +15,7 @@ const DEFAULTS = {
   WORKER_URL: 'https://throbbing-mud-2fb5.most2be.workers.dev',
   SESSION_HOURS: 12,
   POLL_MS: 2000,
+  DEFAULT_BRAND: 'White', // which branding is used until the admin picks one (names are in cloud/brandings.json and Korani)
   MAX_PLAYERS: 150,
 };
 

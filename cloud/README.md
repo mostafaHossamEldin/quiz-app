@@ -20,3 +20,10 @@ The Node version still works as before. This folder is the second way to run the
 - The PDF is made in the player's browser.
 - The keys are written openly in the Worker file by design. Never commit `cloud/settings.local.json` or `cloud/dist/`.
 - Tests: `npm test` (includes the Worker in workerd and the Pages site in Chrome).
+
+## Brandings
+The site's look is chosen from the menu that opens when you click the logo (or name) in the admin header. The brandings
+themselves are written by hand, never on the website:
+- `Korani` comes from `branding.json` and is always first.
+- Others go in `cloud/brandings.json` as `"Name": { ...same fields as branding.json... }` (`White` is there: plain white, no logo).
+Then run `npm run build:worker` and upload `cloud/dist/worker.js` again. `DEFAULT_BRAND` (top of the Worker file) is used until someone picks one.
