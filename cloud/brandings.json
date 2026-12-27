@@ -35,7 +35,7 @@
     "logo": null,
     "favicon": null,
     "defaultBackground": null,
-    "theme": "dark",
+    "theme": "light",
     "radius": "14px",
     "fonts": {
       "latin": "\"Cairo\", \"Inter\", system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif",
@@ -103,7 +103,7 @@
         "text": "#0F2A25",
         "muted": "#5F6210",
         "border": "#CFC5B2",
-        "accent": "#235046",
+        "accent": "#0F2A25",
         "accentText": "#FFF1C2",
         "gold": "#868A1A",
         "error": "#b3261e",
