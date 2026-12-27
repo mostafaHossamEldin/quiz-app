@@ -42,6 +42,7 @@ table.list a:not(.btn):hover { text-decoration: underline; }
 .badge.bad { color: var(--error); border-color: var(--error); }
 .empty { padding: 28px 12px; text-align: center; }
 .banner { padding: 10px 14px; border-radius: calc(var(--radius) * 0.6); border: 1px solid var(--error); color: var(--error); }
+.banner.success { border-color: var(--success); color: var(--success); }
 
 @media (max-width: 720px) {
   .app-header { flex-wrap: wrap; gap: 8px 12px; padding: 8px 12px; }
@@ -78,3 +79,14 @@ li.fb { padding: 12px 4px; }
   .quiz-list td:nth-child(3)::after { content: ' questions'; }
   .quiz-list .row-actions { justify-content: flex-start; padding-top: 6px; }
 }
+/* Cloud version: the logo and name open the branding menu */
+.brand-block { position: relative; display: inline-flex; align-items: center; }
+.brand-button { display: inline-flex; align-items: center; gap: 10px; background: none; border: 0; padding: 4px 6px; border-radius: calc(var(--radius) * 0.6); color: inherit; font: inherit; cursor: pointer; }
+.brand-button:hover, .brand-button[aria-expanded="true"] { background: var(--border); }
+.brand-button::after { content: "▾"; color: var(--muted); font-size: 0.8em; }
+.brand-menu { position: absolute; top: 100%; inset-inline-start: 0; z-index: 50; min-width: 200px; margin: 6px 0 0; padding: 6px; list-style: none; background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); box-shadow: 0 8px 24px var(--overlay); }
+.brand-menu[hidden] { display: none; }
+.brand-menu button, .brand-menu a { display: block; width: 100%; text-align: start; padding: 8px 10px; border: 0; background: none; color: var(--text); font: inherit; border-radius: calc(var(--radius) * 0.5); cursor: pointer; text-decoration: none; box-sizing: border-box; }
+.brand-menu button:hover, .brand-menu a:hover { background: var(--border); }
+.brand-menu button.active { color: var(--accent-text); background: var(--accent); }
+.brand-menu .manage { color: var(--muted); border-top: 1px solid var(--border); border-radius: 0; margin-top: 4px; }

@@ -20,12 +20,14 @@ let sb, mf, workerUrl, site, siteUrl, browser, token, problems;
 const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'quiz-pages-'));
 
 const MIME = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.png': 'image/png', '.jpg': 'image/jpeg', '.woff': 'font/woff', '.woff2': 'font/woff2', '.svg': 'image/svg+xml' };
-function serve(root) {
+let siteRoot = '';
+function serve() {
   return new Promise((resolve) => {
     const server = http.createServer((req, res) => {
       let p = decodeURIComponent(new URL(req.url, 'http://x').pathname);
       if (!p.startsWith(`${BASE}/`) && p !== BASE) { res.writeHead(404); return res.end(); }
       p = p.slice(BASE.length) || '/';
+      const root = siteRoot;
       let file = path.join(root, p);
       if (!file.startsWith(root)) { res.writeHead(403); return res.end(); }
       if (fs.existsSync(file) && fs.statSync(file).isDirectory()) file = path.join(file, 'index.html');
@@ -53,14 +55,15 @@ before(async () => {
   if (skip) return;
   sb = fake.create({ key: 'sb_secret_test' });
   const port = await sb.start();
+  site = await serve();
+  siteUrl = `http://127.0.0.1:${site.address().port}${BASE}`;
+  siteRoot = path.join(dir, 'site');
   const out = path.join(dir, 'worker.js');
   const workerPort = await new Promise((resolve) => { const probe = http.createServer().listen(0, '127.0.0.1', () => { const { port: free } = probe.address(); probe.close(() => resolve(free)); }); });
-  await build({ outfile: out, settings: { SUPABASE_URL: typeof port === 'string' ? port : `http://127.0.0.1:${port.port || port}`, SUPABASE_KEY: 'sb_secret_test', ADMIN_PASSWORD: 'pw', WORKER_URL: `http://127.0.0.1:${workerPort}` } });
+  await build({ outfile: out, settings: { SUPABASE_URL: typeof port === 'string' ? port : `http://127.0.0.1:${port.port || port}`, SUPABASE_KEY: 'sb_secret_test', ADMIN_PASSWORD: 'pw', PAGES_URL: siteUrl, WORKER_URL: `http://127.0.0.1:${workerPort}` } });
   mf = new Miniflare({ host: '127.0.0.1', port: workerPort, name: 'w', modules: true, script: fs.readFileSync(out, 'utf8'), compatibilityDate: '2024-09-01' });
   workerUrl = String(await mf.ready).replace(/\/+$/, '');
   execFileSync(process.execPath, [path.join(__dirname, '..', 'scripts', 'build-pages.js')], { env: { ...process.env, PAGES_OUT: path.join(dir, 'site'), PAGES_BASE: BASE, WORKER_URL: workerUrl, POLL_MS: '600' }, stdio: 'pipe' });
-  site = await serve(path.join(dir, 'site'));
-  siteUrl = `http://127.0.0.1:${site.address().port}${BASE}`;
   browser = await browserHelper.launch();
   problems = [];
   const login = await api('/api/admin/login', { method: 'POST', body: { password: 'pw' }, auth: false });
@@ -90,7 +93,7 @@ test('the admin logs in on the Pages site and sees the quizzes and a QR code', {
   await page.waitForFunction(() => location.pathname.endsWith('/admin/login.html'), { timeout: 8000 });
   await page.type('input[type=password]', 'wrong');
   await page.keyboard.press('Enter');
-  await page.waitForFunction(() => /wrong/i.test(document.body.innerText), { timeout: 8000 });
+  await page.waitForFunction(() => /wrong/i.test(document.body.innerText), { timeout: 8000 }).catch(async (e) => { throw new Error(e.message + ' :: ' + (await page.evaluate(() => document.body.innerText)).slice(0, 300) + ' :: ' + problems.join(' | ')); });
   await page.$eval('input[type=password]', (i) => (i.value = ''));
   await page.type('input[type=password]', 'pw');
   await page.keyboard.press('Enter');
@@ -215,4 +218,24 @@ test('two phones play a whole quiz on the Pages site and get a PDF', { skip }, a
   assert.equal(blob.type, 'application/pdf');
   assert.ok(blob.size > 3000, `the PDF has content (${blob.size} bytes)`);
   assert.deepEqual(problems.filter((x) => !/pdf/i.test(x)), []);
+});
+
+test('the admin switches the branding from the menu on the logo', { skip }, async () => {
+  const page = await newPage('brand', { width: 1280, height: 900 });
+  await page.goto(`${siteUrl}/admin/login.html`);
+  await page.type('input[type=password]', 'pw');
+  await page.keyboard.press('Enter');
+  await page.waitForSelector('.brand-button', { timeout: 10000 });
+  // default: plain white, no logo shown
+  await page.waitForFunction(() => window.BRAND && window.BRAND.name === 'White');
+  assert.equal(await page.$eval('img[data-brand-logo]', (i) => i.hidden), true);
+  assert.equal(await page.evaluate(() => getComputedStyle(document.documentElement).getPropertyValue('--bg').trim()), '#ffffff');
+  await page.click('.brand-button');
+  await page.waitForSelector('.brand-menu:not([hidden]) button');
+  const items = await page.$$eval('.brand-menu li', (l) => l.map((x) => x.textContent.trim()));
+  assert.deepEqual(items, ['White', 'Korani', 'Manage brandings…']);
+  await page.evaluate(() => [...document.querySelectorAll('.brand-menu button')].find((b) => b.textContent === 'Korani').click());
+  await page.waitForFunction(() => window.BRAND && window.BRAND.name === 'Korani' && !document.querySelector('img[data-brand-logo]').hidden, { timeout: 10000 });
+  assert.equal(await page.evaluate(() => getComputedStyle(document.documentElement).getPropertyValue('--accent').trim()), '#1e326e');
+  await api('/api/admin/brands/active', { method: 'PUT', body: { name: 'White' } });
 });

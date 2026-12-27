@@ -50,6 +50,7 @@ async function build({ outfile = path.join(__dirname, 'dist', 'worker.js'), sett
       'source-map-js': path.join(__dirname, 'shims', 'stub.js'),
       qrcode: path.join(root, 'node_modules', 'qrcode', 'lib', 'browser.js'),
     },
+    define: { __dirname: '"/"', __filename: '"/worker.js"' },
     logLevel: 'warning',
     legalComments: 'none',
   });

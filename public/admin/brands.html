@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Brandings</title>
+  <link rel="stylesheet" href="/theme.css">
+  <link rel="stylesheet" href="/shared/base.css">
+  <link rel="stylesheet" href="/admin/admin.css">
+</head>
+<body>
+  <header id="app-header"></header>
+  <main class="page">
+    <div class="toolbar">
+      <div><h2>Brandings</h2><div class="muted">Pick the look of the whole site from the drop-down in the header. Here you create and edit your own.</div></div>
+    </div>
+    <p class="banner" id="message" role="alert" hidden></p>
+    <div class="card">
+      <form id="form" class="stack" autocomplete="off">
+        <label>Start from
+          <select id="base"></select>
+        </label>
+        <label>Name of this branding
+          <input id="name" maxlength="40" required>
+        </label>
+        <label>App name
+          <input id="appName" maxlength="60" required>
+        </label>
+        <label>Tagline
+          <input id="tagline" maxlength="120">
+        </label>
+        <div>
+          <div>Logo</div>
+          <img id="logo-preview" alt="" hidden style="max-height:64px;max-width:200px;display:block;margin:6px 0">
+          <input type="file" id="logo-file" accept="image/png,image/jpeg,image/webp">
+          <button class="btn secondary" type="button" id="logo-remove">No logo</button>
+        </div>
+        <label>Theme
+          <select id="theme"><option value="light">Light</option><option value="dark">Dark</option><option value="auto">Automatic</option></select>
+        </label>
+        <fieldset id="colors"><legend>Colors</legend></fieldset>
+        <div class="row-actions">
+          <button class="btn" type="submit">Save</button>
+          <button class="btn secondary" type="button" id="save-use">Save and use</button>
+          <button class="btn secondary" type="button" id="delete" hidden>Delete</button>
+        </div>
+      </form>
+    </div>
+  </main>
+  <script src="/shared/brand.js"></script>
+  <script src="/admin/admin.js"></script>
+  <script src="/admin/brands.js"></script>
+</body>
+</html>

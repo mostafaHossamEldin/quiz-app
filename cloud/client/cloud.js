@@ -16,7 +16,6 @@
   var realFetch = window.fetch.bind(window);
   window.fetch = function (input, init) {
     var url = typeof input === 'string' ? input : input && input.url;
-    if (typeof url === 'string' && url.indexOf('/api/branding') === 0) return realFetch(C.base + '/branding.json', init);
     if (typeof url === 'string' && url.charAt(0) === '/' && url.indexOf('/api/') === 0) {
       var opts = Object.assign({}, init || {});
       var headers = new Headers(opts.headers || {});

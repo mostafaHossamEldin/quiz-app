@@ -6,7 +6,7 @@ const http = require('http');
 const fs = require('fs');
 const path = require('path');
 
-const PKS = { templates: ['name'], sessions: ['code'], players: ['id'], answers: ['code', 'player_id', 'qidx'], results: ['name'], feedback: ['id'], error_log: ['id'] };
+const PKS = { templates: ['name'], sessions: ['code'], players: ['id'], answers: ['code', 'player_id', 'qidx'], results: ['name'], feedback: ['id'], error_log: ['id'], brands: ['name'], app_settings: ['key'] };
 const UNIQUE = { players: [['token'], ['code', 'name_key']] };
 const IDENTITY = new Set(['feedback', 'error_log']);
 const NOW_DEFAULT = { feedback: 'created_at', error_log: 'created_at', templates: 'modified_at', sessions: 'created_at' };

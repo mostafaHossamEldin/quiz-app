@@ -249,4 +249,37 @@ test('going back from an open question clears that question only', async () => {
   const saved = await savedResult(done.data.sessionName);
   assert.deepEqual(picks(saved.players), { Ann: ['a', 'true'], Ben: ['b', 'true'] });
   await closeIt(code);
+test('brandings: white without a logo is the default, others can be saved and chosen', async () => {
+  const first = await call('/api/branding', { auth: false });
+  assert.equal(first.data.name, 'White');
+  assert.equal(first.data.logo, null);
+  assert.equal(first.data.favicon, null);
+  const css = await mf.dispatchFetch('http://worker/api/theme.css');
+  assert.match(await css.text(), /--bg: #ffffff/);
+
+  assert.equal((await call('/api/admin/brands', { auth: false })).status, 401);
+  const list = await call('/api/admin/brands');
+  assert.deepEqual(list.data.brands.map((b) => b.name), ['White', 'Korani']);
+  assert.equal(list.data.active, 'White');
+
+  assert.equal((await call('/api/admin/brands/White', { method: 'PUT', body: { appName: 'x' } })).status, 400); // built in
+  const mine = { appName: 'My School', tagline: 'Hello', logo: '/backgrounds/aaaaaaaaaaaaaaaaaaaaaaaa.png', theme: 'light', colors: { light: { bg: '#fafafa', accent: '#ff0000' } } };
+  assert.equal((await call('/api/admin/brands/Mine', { method: 'PUT', body: mine })).status, 200);
+  assert.equal((await call('/api/admin/brands')).data.brands.length, 3);
+  assert.equal((await call('/api/admin/brands/active', { method: 'PUT', body: { name: 'Nope' } })).status, 404);
+  assert.equal((await call('/api/admin/brands/active', { method: 'PUT', body: { name: 'Mine' } })).status, 200);
+
+  const now = await call('/api/branding', { auth: false });
+  assert.equal(now.data.appName, 'My School');
+  assert.match(now.data.logo, /^https?:\/\/.*\/backgrounds\/a{24}\.png$/);
+  assert.equal(now.data.accent, '#ff0000');
+  assert.match(await (await mf.dispatchFetch('http://worker/api/theme.css')).text(), /--accent: #ff0000/);
+
+  await call('/api/admin/brands/active', { method: 'PUT', body: { name: 'Korani' } });
+  assert.match((await call('/api/branding', { auth: false })).data.logo, /\/assets\/logo\.png$/);
+
+  await call('/api/admin/brands/active', { method: 'PUT', body: { name: 'Mine' } });
+  assert.equal((await call('/api/admin/brands/Mine', { method: 'DELETE' })).status, 200);
+  assert.equal((await call('/api/branding', { auth: false })).data.name, 'White'); // the deleted one was active: back to the default
+  assert.equal((await call('/api/admin/brands/White', { method: 'DELETE' })).status, 400);
 });

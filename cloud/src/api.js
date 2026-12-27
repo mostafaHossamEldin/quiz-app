@@ -6,6 +6,7 @@ const game = require('./game');
 const templates = require('./templates');
 const files = require('./files');
 const auth = require('./auth');
+const brands = require('./brands');
 const { settings, HttpError, json, CORS, readJson, isPlainObject } = require('./util');
 const { assertValidTemplate } = require('../../server/quiz/validate');
 const { toPlayerQuiz } = require('../../server/quiz/playerView');
@@ -77,6 +78,9 @@ async function route(request, url) {
       throw err;
     }
   }
+
+  if (path === '/api/branding' && method === 'GET') return json(await brands.publicData());
+  if (path === '/api/theme.css' && method === 'GET') return new Response(await brands.themeCss(), { headers: { 'Content-Type': 'text/css; charset=utf-8', 'Cache-Control': 'no-cache', ...CORS } });
 
   if (path === '/api/feedback' && method === 'POST') {
     const body = await readJson(request, 8000);
@@ -167,6 +171,19 @@ async function adminRoutes(request, url, path, method) {
     if (method === 'DELETE') {
       const removed = await templates.remove(name);
       await files.removeUnused(templates.picturesOf(removed));
+      return json({ ok: true });
+    }
+  }
+
+  // brandings
+  if (rest === '/brands' && method === 'GET') return json(await brands.list());
+  if (rest === '/brands/active' && method === 'PUT') return json({ active: await brands.setActive((await readJson(request, 2000)).name) });
+  if ((m = rest.match(/^\/brands\/([^/]+)$/))) {
+    const name = decodeURIComponent(m[1]);
+    if (method === 'GET') return json(await brands.get(name));
+    if (method === 'PUT') return json(await brands.save(name, await readJson(request, 20000)));
+    if (method === 'DELETE') {
+      await brands.remove(name);
       return json({ ok: true });
     }
   }

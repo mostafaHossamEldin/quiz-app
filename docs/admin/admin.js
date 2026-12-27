@@ -8,6 +8,7 @@
     { id: 'feedback', label: 'Feedback', href: '/quiz-app/admin/feedback.html' },
     { id: 'errors', label: 'Error log', href: '/quiz-app/admin/errors.html' },
   ];
+  if (window.QUIZ_CLOUD) NAV.splice(2, 0, { id: 'brands', label: 'Brandings', href: '/quiz-app/admin/brands.html' });
 
   const LANGUAGE_NAMES = { en: 'English', de: 'Deutsch', ar: 'العربية' };
 
@@ -69,8 +70,10 @@
     if (!header) return;
     header.className = 'app-header';
     header.replaceChildren(
-      el('img', { class: 'brand-logo small', 'data-brand-logo': true, alt: '', hidden: true }),
-      el('strong', { class: 'app-title' }, el('span', { 'data-brand-name': true }, 'Quiz'), ' Admin'),
+      brandMenu(
+        el('img', { class: 'brand-logo small', 'data-brand-logo': true, alt: '', hidden: true }),
+        el('strong', { class: 'app-title' }, el('span', { 'data-brand-name': true }, 'Quiz'), ' Admin')
+      ),
       el(
         'nav',
         { 'aria-label': 'Admin' },
@@ -89,6 +92,39 @@
         'Log out'
       )
     );
+  }
+
+  // Cloud version only: clicking the logo (or the name) opens a menu to choose which saved branding the whole site uses.
+  function brandMenu(logo, title) {
+    if (!window.QUIZ_CLOUD) return el('span', { class: 'brand-block' }, logo, title);
+    const menu = el('ul', { class: 'brand-menu', role: 'menu', hidden: true });
+    const button = el('button', { class: 'brand-button', type: 'button', 'aria-haspopup': 'menu', 'aria-expanded': 'false', title: 'Change branding' }, logo, title);
+    const wrap = el('span', { class: 'brand-block' }, button, menu);
+    const close = () => { menu.hidden = true; button.setAttribute('aria-expanded', 'false'); };
+    button.addEventListener('click', async (event) => {
+      event.stopPropagation();
+      if (!menu.hidden) return close();
+      try {
+        const data = await api('GET', '/api/admin/brands');
+        menu.replaceChildren(
+          ...data.brands.map((b) =>
+            el('li', { role: 'none' }, el('button', { type: 'button', role: 'menuitemradio', 'aria-checked': b.name === data.active ? 'true' : 'false', class: b.name === data.active ? 'active' : null, onclick: async () => {
+              if (b.name === data.active) return close();
+              await api('PUT', '/api/admin/brands/active', { name: b.name });
+              location.reload();
+            } }, b.name))
+          ),
+          el('li', { role: 'none' }, el('a', { role: 'menuitem', href: '/quiz-app/admin/brands.html', class: 'manage' }, 'Manage brandings…'))
+        );
+        menu.hidden = false;
+        button.setAttribute('aria-expanded', 'true');
+      } catch {
+        /* api() already explains a login problem */
+      }
+    });
+    document.addEventListener('click', (e) => { if (!wrap.contains(e.target)) close(); });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') close(); });
+    return wrap;
   }
 
   window.Admin = { api, ApiError, el, formatDate, renderHeader, LANGUAGE_NAMES };

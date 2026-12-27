@@ -1,7 +1,7 @@
 // Builds the GitHub Pages site (the folder docs/) from public/:   npm run build:pages
 //   - every root-absolute address (/admin/..., /shared/...) gets the site's base path (default /quiz-app)
 //   - socket.io is replaced by cloud.js (the same window.io, built on HTTP requests to the Worker)
-//   - theme.css and branding.json are made once from branding.json (the Node server makes them on the fly)
+//   - the look (theme.css, branding) comes from the Worker, so the admin can switch brandings; docs/theme.css is only a fallback
 //   - the PDF code is bundled so the player's phone makes the PDF itself
 // Settings: cloud/settings.local.json (git-ignored) or the environment: PAGES_BASE, WORKER_URL, POLL_MS.
 const fs = require('fs');
@@ -83,6 +83,7 @@ async function main() {
     text = rebase(text);
     if (file.endsWith('.html')) {
       text = text.replace(/\s*<script src="[^"]*socket\.io\/socket\.io\.js"><\/script>/g, '');
+      text = text.replace(new RegExp(`<link rel="stylesheet" href="${BASE}/theme\\.css">`, 'g'), `<link rel="stylesheet" href="${WORKER}/api/theme.css">`);
       text = text.replace('</head>', `  ${cfg}\n${file.endsWith(path.join('play', 'index.html')) ? `  <script defer src="${BASE}/shared/pdf.js"></script>\n` : ''}</head>`);
     }
     fs.writeFileSync(file, text);
@@ -102,7 +103,7 @@ async function main() {
   });
 
   // landing page and housekeeping
-  const landing = fs.readFileSync(path.join(root, 'cloud', 'client', 'index.html'), 'utf8').replace(/__BASE__/g, BASE);
+  const landing = fs.readFileSync(path.join(root, 'cloud', 'client', 'index.html'), 'utf8').replace(/__BASE__/g, BASE).replace(/__WORKER__/g, WORKER);
   fs.writeFileSync(path.join(out, 'index.html'), landing);
   fs.writeFileSync(path.join(out, '.nojekyll'), '');
   console.log(`Built ${path.relative(root, out) || out}/  (base "${BASE}", Worker ${WORKER})`);
