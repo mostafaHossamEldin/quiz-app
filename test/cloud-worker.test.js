@@ -269,7 +269,8 @@ test('brandings: configured by hand, only the choice is made on the website', as
   assert.equal((await call('/api/admin/brands/active', { method: 'PUT', body: { name: 'Nope' } })).status, 404);
 
   assert.equal((await call('/api/admin/brands/active', { method: 'PUT', body: { name: 'Teiba' } })).status, 200);
-  assert.match(await (await mf.dispatchFetch('http://worker/api/theme.css')).text(), /--bg: #F4EFD9/);
+  assert.match(await (await mf.dispatchFetch('http://worker/api/theme.css')).text(), /--bg: #F6F6F3/);
+  assert.match((await call('/api/branding', { auth: false })).data.logo, /teiba-logo\.png$/);
   assert.equal((await call('/api/branding', { auth: false })).data.appName, 'Teiba Kulturzentrum');
   assert.equal((await call('/api/admin/brands/active', { method: 'PUT', body: { name: 'Korani' } })).status, 200);
   const now = await call('/api/branding', { auth: false });

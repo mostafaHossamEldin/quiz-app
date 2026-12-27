@@ -32,26 +32,16 @@
   "Teiba": {
     "appName": "Teiba Kulturzentrum",
     "tagline": "",
-    "logo": null,
-    "favicon": null,
+    "logo": "/assets/teiba-logo.png",
+    "favicon": "/assets/teiba-logo.png",
     "defaultBackground": null,
     "theme": "light",
     "radius": "14px",
     "fonts": {
-      "latin": "\"Cairo\", \"Inter\", system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif",
-      "arabic": "\"Scheherazade New\", \"Noto Naskh Arabic\", \"Segoe UI\", Tahoma, Arial, sans-serif"
+      "latin": "\"Cairo\", system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif",
+      "arabic": "\"Cairo Arabic\", \"Cairo\", \"Segoe UI\", Tahoma, Arial, sans-serif"
     },
     "fontFaces": [
-      {
-        "family": "Inter",
-        "src": "/fonts/inter/files/inter-latin-400-normal.woff2",
-        "weight": "400"
-      },
-      {
-        "family": "Inter",
-        "src": "/fonts/inter/files/inter-latin-700-normal.woff2",
-        "weight": "700"
-      },
       {
         "family": "Cairo",
         "src": "/fonts/cairo/files/cairo-latin-400-normal.woff2",
@@ -59,63 +49,50 @@
       },
       {
         "family": "Cairo",
-        "src": "/fonts/cairo/files/cairo-latin-700-normal.woff2",
-        "weight": "700"
+        "src": "/fonts/cairo/files/cairo-latin-600-normal.woff2",
+        "weight": "600"
       },
       {
-        "family": "Scheherazade New",
-        "src": "/fonts/scheherazade-new/files/scheherazade-new-arabic-400-normal.woff2",
+        "family": "Cairo",
+        "src": "/fonts/cairo/files/cairo-latin-800-normal.woff2",
+        "weight": "800"
+      },
+      {
+        "family": "Cairo Arabic",
+        "src": "/fonts/cairo/files/cairo-arabic-400-normal.woff2",
         "weight": "400"
       },
       {
-        "family": "Scheherazade New",
-        "src": "/fonts/scheherazade-new/files/scheherazade-new-arabic-700-normal.woff2",
-        "weight": "700"
+        "family": "Cairo Arabic",
+        "src": "/fonts/cairo/files/cairo-arabic-600-normal.woff2",
+        "weight": "600"
       },
       {
-        "family": "Noto Naskh Arabic",
-        "src": "/fonts/noto-naskh-arabic/files/noto-naskh-arabic-arabic-400-normal.woff2",
-        "weight": "400"
-      },
-      {
-        "family": "Noto Naskh Arabic",
-        "src": "/fonts/noto-naskh-arabic/files/noto-naskh-arabic-arabic-700-normal.woff2",
-        "weight": "700"
+        "family": "Cairo Arabic",
+        "src": "/fonts/cairo/files/cairo-arabic-800-normal.woff2",
+        "weight": "800"
       }
     ],
     "colors": {
-      "dark": {
-        "bg": "#0F2A25",
-        "card": "#1B423A",
-        "text": "#FFF1C2",
-        "muted": "#C9C88C",
-        "border": "#235046",
-        "accent": "#E6C873",
-        "accentText": "#0F2A25",
-        "gold": "#E6C873",
-        "error": "#ff8a80",
-        "success": "#8FA26C",
-        "overlay": "rgba(10, 30, 26, 0.45)"
-      },
       "light": {
-        "bg": "#F4EFD9",
-        "card": "#ffffff",
-        "text": "#0F2A25",
-        "muted": "#5F6210",
-        "border": "#CFC5B2",
-        "accent": "#0F2A25",
-        "accentText": "#FFF1C2",
-        "gold": "#868A1A",
+        "bg": "#F6F6F3",
+        "card": "#FFFFFF",
+        "text": "#222326",
+        "muted": "#4A4B50",
+        "border": "rgba(74, 75, 80, 0.18)",
+        "accent": "#4A4B50",
+        "accentText": "#FFFFFF",
+        "gold": "#AEB347",
         "error": "#b3261e",
-        "success": "#386654",
-        "overlay": "rgba(15, 42, 37, 0.3)"
+        "success": "#4d7a3a",
+        "overlay": "rgba(34, 35, 38, 0.3)"
       }
     },
     "answerColors": [
-      "#386654",
-      "#6A6D10",
-      "#235046",
-      "#8C6A1E"
+      "#4A4B50",
+      "#7C8122",
+      "#3F6B66",
+      "#8A5A44"
     ]
   }
 }
