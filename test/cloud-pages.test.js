@@ -233,7 +233,7 @@ test('the admin switches the branding from the menu on the logo', { skip }, asyn
   await page.click('.brand-button');
   await page.waitForSelector('.brand-menu:not([hidden]) button');
   const items = await page.$$eval('.brand-menu li', (l) => l.map((x) => x.textContent.trim()));
-  assert.deepEqual(items, ['Korani', 'White']);
+  assert.deepEqual(items, ['Korani', 'White', 'Teiba']);
   await page.evaluate(() => [...document.querySelectorAll('.brand-menu button')].find((b) => b.textContent === 'Korani').click());
   await page.waitForFunction(() => window.BRAND && window.BRAND.name === 'Korani' && !document.querySelector('img[data-brand-logo]').hidden, { timeout: 10000 });
   assert.equal(await page.evaluate(() => getComputedStyle(document.documentElement).getPropertyValue('--accent').trim()), '#1e326e');

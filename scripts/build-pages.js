@@ -59,7 +59,12 @@ async function main() {
   // fonts: the woff2 files the theme names, and the woff files the PDF reads
   const fontSrc = path.join(root, 'node_modules', '@fontsource');
   const wanted = new Set(Object.values(FONT_FILES));
-  for (const m of b.css.matchAll(/\/fonts\/([^)"']+)/g)) wanted.add(m[1]);
+  // the fonts of every configured branding (the Worker serves the active one's CSS)
+  const { normalizeBranding, buildThemeCss } = require('../server/branding');
+  let extra = {};
+  try { extra = JSON.parse(fs.readFileSync(path.join(root, 'cloud', 'brandings.json'), 'utf8')); } catch { /* none */ }
+  const cssAll = [b.css, ...Object.values(extra).map((raw) => buildThemeCss(normalizeBranding(raw).branding))].join('\n');
+  for (const m of cssAll.matchAll(/\/fonts\/([^)"']+)/g)) wanted.add(m[1]);
   for (const f of wanted) {
     const from = path.join(fontSrc, f);
     if (!fs.existsSync(from)) continue;
