@@ -94,5 +94,71 @@
       "#3F6B66",
       "#8A5A44"
     ]
+  },
+  "Lilmuttaqin Imama": {
+    "appName": "للمتقين إماما",
+    "tagline": "بوابتك لزيادة الإيمان وطلب العلم الشرعي",
+    "logo": "/assets/lilmuttaqin-logo.png",
+    "favicon": "/assets/lilmuttaqin-logo.png",
+    "defaultBackground": null,
+    "theme": "light",
+    "radius": "14px",
+    "fonts": {
+      "latin": "\"Cairo\", system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif",
+      "arabic": "\"Cairo Arabic\", \"Cairo\", \"Segoe UI\", Tahoma, Arial, sans-serif"
+    },
+    "fontFaces": [
+      {
+        "family": "Cairo",
+        "src": "/fonts/cairo/files/cairo-latin-400-normal.woff2",
+        "weight": "400"
+      },
+      {
+        "family": "Cairo",
+        "src": "/fonts/cairo/files/cairo-latin-600-normal.woff2",
+        "weight": "600"
+      },
+      {
+        "family": "Cairo",
+        "src": "/fonts/cairo/files/cairo-latin-800-normal.woff2",
+        "weight": "800"
+      },
+      {
+        "family": "Cairo Arabic",
+        "src": "/fonts/cairo/files/cairo-arabic-400-normal.woff2",
+        "weight": "400"
+      },
+      {
+        "family": "Cairo Arabic",
+        "src": "/fonts/cairo/files/cairo-arabic-600-normal.woff2",
+        "weight": "600"
+      },
+      {
+        "family": "Cairo Arabic",
+        "src": "/fonts/cairo/files/cairo-arabic-800-normal.woff2",
+        "weight": "800"
+      }
+    ],
+    "colors": {
+      "light": {
+        "bg": "#EAE1D0",
+        "card": "#FBF8F2",
+        "text": "#1F3E34",
+        "muted": "#6B5A44",
+        "border": "rgba(46, 93, 78, 0.22)",
+        "accent": "#2E5D4E",
+        "accentText": "#EAE1D0",
+        "gold": "#A28769",
+        "error": "#b3261e",
+        "success": "#2E5D4E",
+        "overlay": "rgba(31, 62, 52, 0.3)"
+      }
+    },
+    "answerColors": [
+      "#2E5D4E",
+      "#8A6F52",
+      "#9C6B57",
+      "#4F7F72"
+    ]
   }
 }

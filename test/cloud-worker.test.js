@@ -260,7 +260,7 @@ test('brandings: configured by hand, only the choice is made on the website', as
 
   assert.equal((await call('/api/admin/brands', { auth: false })).status, 401);
   const list = await call('/api/admin/brands');
-  assert.deepEqual(list.data.brands.map((b) => b.name), ['Korani', 'White', 'Teiba']); // Korani first
+  assert.deepEqual(list.data.brands.map((b) => b.name), ['Korani', 'White', 'Teiba', 'Lilmuttaqin Imama']); // Korani first
   assert.equal(list.data.active, 'White');
 
   // nothing can be added, changed or removed through the website
@@ -268,6 +268,9 @@ test('brandings: configured by hand, only the choice is made on the website', as
   assert.equal((await call('/api/admin/brands/White', { method: 'DELETE' })).status, 404);
   assert.equal((await call('/api/admin/brands/active', { method: 'PUT', body: { name: 'Nope' } })).status, 404);
 
+  assert.equal((await call('/api/admin/brands/active', { method: 'PUT', body: { name: 'Lilmuttaqin Imama' } })).status, 200);
+  assert.match(await (await mf.dispatchFetch('http://worker/api/theme.css')).text(), /--bg: #EAE1D0/);
+  assert.equal((await call('/api/branding', { auth: false })).data.appName, 'للمتقين إماما');
   assert.equal((await call('/api/admin/brands/active', { method: 'PUT', body: { name: 'Teiba' } })).status, 200);
   assert.match(await (await mf.dispatchFetch('http://worker/api/theme.css')).text(), /--bg: #F6F6F3/);
   assert.match((await call('/api/branding', { auth: false })).data.logo, /teiba-logo\.png$/);
